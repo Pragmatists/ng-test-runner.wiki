@@ -287,6 +287,28 @@ it('expectThat.valueOf test', () => {
 });
 ```
 
+## expectThat.valuesOf(cssSelector)[.not][.toEqual(value)][.toContain(value)]
+
+Assert values of elements.
+
+```typescript
+import {expectThat} from "ng-test-runner";
+```
+
+### Example
+
+```typescript
+it('expectThat.valuesOf test', () => {
+    const comp = app.run(MyComponent);
+
+    comp.verify(
+        expectThat.valuesOf('.my-element').toEqual(['First value', 'Second value']),
+        expectThat.valuesOf('.my-element').not.toContain('Wrong value'),
+        expectThat.valuesOf('.my-element').toContain('Some value')
+    )
+});
+```
+
 ## expectThat.textOf(cssSelector)[.not][.toEqual(value)][.toContain(value)]
 
 Assert text of element.
@@ -305,6 +327,28 @@ it('expectThat.textOf test', () => {
         expectThat.textOf('.my-element').toEqual('Some text'),    
         expectThat.textOf('.my-element').not.toEqual('Wrong text'),    
         expectThat.textOf('.my-element').toContain('Some text')    
+    )
+});
+```
+
+## expectThat.textsOf(cssSelector)[.not][.toEqual(value)][.toContain(value)]
+
+Assert texts of elements.
+
+```typescript
+import {expectThat} from "ng-test-runner";
+```
+
+### Example
+
+```typescript
+it('expectThat.textsOf test', () => {
+    const comp = app.run(MyComponent);
+
+    comp.verify(
+        expectThat.textsOf('.my-element').toEqual(['First text', 'Second text']),
+        expectThat.textsOf('.my-element').not.toContain('Wrong text'),
+        expectThat.textsOf('.my-element').toContain('Some text')
     )
 });
 ```
@@ -330,11 +374,51 @@ it('expectThat.location test', () => {
 });
 ```
 
-# TODO
-- valuesOf
-- element
-- textsOf
-- cssClassesOf
+## expectThat.element(cssSelector)[.not][.toEqual(value)][.toHaveSize(value)][.toExists()]
+
+Assert elements.
+
+```typescript
+import {expectThat} from "ng-test-runner";
+```
+
+### Example
+
+```typescript
+it('expectThat.element test', () => {
+    const comp = app.run(MyComponent);
+
+    comp.verify(
+        expectThat.element('[my-attribute]').toEqual(['First', 'Second']),
+        expectThat.element('[my-attribute]').toHaveSize(3),
+        expectThat.element('[my-attribute]').toExists(),
+        expectThat.element('[my-attribute]').not.toExists()
+    )
+});
+```
+
+## expectThat.cssClassesOf(cssSelector)[.not][.toEqual(value)][.toContain(value)][.toHaveSize(value)]
+
+Assert CSS classes of element.
+
+```typescript
+import {expectThat} from "ng-test-runner";
+```
+
+### Example
+
+```typescript
+it('expectThat.cssClassesOf test', () => {
+    const comp = app.run(MyComponent);
+
+    comp.verify(
+        expectThat.cssClassesOf('[my-attribute]').toEqual(['one', 'two']),
+        expectThat.cssClassesOf('[my-attribute]').toHaveSize(2),
+        expectThat.cssClassesOf('[my-attribute]').toContain('style'),
+        expectThat.cssClassesOf('[my-attribute]').not.toContain('style')
+    )
+});
+```
 
 # Operators
 
