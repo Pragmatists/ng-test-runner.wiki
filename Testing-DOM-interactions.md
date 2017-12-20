@@ -265,7 +265,7 @@ it('waitUntil test', () => {
 
 # Assertions
 
-## expectThat.valueOf(cssSelector)[.not][.toEqual(value)][.toContain(value)]
+## expectThat.valueOf(cssSelector)
 
 Assert value of element.
 
@@ -287,7 +287,7 @@ it('expectThat.valueOf test', () => {
 });
 ```
 
-## expectThat.valuesOf(cssSelector)[.not][.toEqual(value)][.toContain(value)]
+## expectThat.valuesOf(cssSelector)
 
 Assert values of elements.
 
@@ -309,7 +309,7 @@ it('expectThat.valuesOf test', () => {
 });
 ```
 
-## expectThat.textOf(cssSelector)[.not][.toEqual(value)][.toContain(value)]
+## expectThat.textOf(cssSelector)
 
 Assert text of element.
 
@@ -331,7 +331,7 @@ it('expectThat.textOf test', () => {
 });
 ```
 
-## expectThat.textsOf(cssSelector)[.not][.toEqual(value)][.toContain(value)]
+## expectThat.textsOf(cssSelector)
 
 Assert texts of elements.
 
@@ -353,7 +353,7 @@ it('expectThat.textsOf test', () => {
 });
 ```
 
-## expectThat.location[.not][.toEqual(value)]
+## expectThat.location
 
 Assert location.
 
@@ -374,7 +374,7 @@ it('expectThat.location test', () => {
 });
 ```
 
-## expectThat.element(cssSelector)[.not][.toEqual(value)][.toHaveSize(value)][.toExists()]
+## expectThat.element(cssSelector)
 
 Assert elements.
 
@@ -390,14 +390,14 @@ it('expectThat.element test', () => {
 
     comp.verify(
         expectThat.element('[my-attribute]').toEqual(['First', 'Second']),
-        expectThat.element('[my-attribute]').toHaveSize(3),
+        expectThat.element('[my-attribute]').toHaveSize(2),
         expectThat.element('[my-attribute]').toExists(),
-        expectThat.element('[my-attribute]').not.toExists()
+        expectThat.element('[not-existing-attribute]').not.toExists()
     )
 });
 ```
 
-## expectThat.cssClassesOf(cssSelector)[.not][.toEqual(value)][.toContain(value)][.toHaveSize(value)]
+## expectThat.cssClassesOf(cssSelector)
 
 Assert CSS classes of element.
 
@@ -414,8 +414,8 @@ it('expectThat.cssClassesOf test', () => {
     comp.verify(
         expectThat.cssClassesOf('[my-attribute]').toEqual(['one', 'two']),
         expectThat.cssClassesOf('[my-attribute]').toHaveSize(2),
-        expectThat.cssClassesOf('[my-attribute]').toContain('style'),
-        expectThat.cssClassesOf('[my-attribute]').not.toContain('style')
+        expectThat.cssClassesOf('[my-attribute]').toContain('one'),
+        expectThat.cssClassesOf('[my-attribute]').not.toContain('three')
     )
 });
 ```
