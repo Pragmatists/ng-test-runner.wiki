@@ -280,9 +280,9 @@ it('expectThat.valueOf test', () => {
     const comp = app.run(MyComponent);
     
     comp.verify(
-        expectThat.valueOf('.my-element').toEqual('Some value'),    
-        expectThat.valueOf('.my-element').not.toEqual('Wrong value'),    
-        expectThat.valueOf('.my-element').toContain('Some value')    
+        expectThat.valueOf('.my-element').isEqualTo('Some value'),    
+        expectThat.valueOf('.my-element').isNotEqualTo('Wrong value'),    
+        expectThat.valueOf('.my-element').contains('Some value')    
     )
 });
 ```
@@ -302,9 +302,9 @@ it('expectThat.valuesOf test', () => {
     const comp = app.run(MyComponent);
 
     comp.verify(
-        expectThat.valuesOf('.my-element').toEqual(['First value', 'Second value']),
-        expectThat.valuesOf('.my-element').not.toContain('Wrong value'),
-        expectThat.valuesOf('.my-element').toContain('Some value')
+        expectThat.valuesOf('.my-element').isEqualTo(['First value', 'Second value']),
+        expectThat.valuesOf('.my-element').doesNotContain('Wrong value'),
+        expectThat.valuesOf('.my-element').contains('Some value')
     )
 });
 ```
@@ -324,9 +324,9 @@ it('expectThat.textOf test', () => {
     const comp = app.run(MyComponent);
     
     comp.verify(
-        expectThat.textOf('.my-element').toEqual('Some text'),    
-        expectThat.textOf('.my-element').not.toEqual('Wrong text'),    
-        expectThat.textOf('.my-element').toContain('Some text')    
+        expectThat.textOf('.my-element').isEqualTo('Some text'),    
+        expectThat.textOf('.my-element').isNotEqualTo('Wrong text'),    
+        expectThat.textOf('.my-element').contains('Some text')    
     )
 });
 ```
@@ -346,9 +346,9 @@ it('expectThat.textsOf test', () => {
     const comp = app.run(MyComponent);
 
     comp.verify(
-        expectThat.textsOf('.my-element').toEqual(['First text', 'Second text']),
-        expectThat.textsOf('.my-element').not.toContain('Wrong text'),
-        expectThat.textsOf('.my-element').toContain('Some text')
+        expectThat.textsOf('.my-element').areEqualTo(['First text', 'Second text']),
+        expectThat.textsOf('.my-element').doNotContain('Wrong text'),
+        expectThat.textsOf('.my-element').contain('Some text')
     )
 });
 ```
@@ -368,8 +368,8 @@ it('expectThat.location test', () => {
     const comp = app.run(MyComponent);
     
     comp.verify(
-        expectThat.location.toEqual('/users'),    
-        expectThat.location.not.toEqual('/basket')    
+        expectThat.location.isEqualTo('/users'),    
+        expectThat.location.isNotEqualTo('/basket')    
     )
 });
 ```
@@ -389,10 +389,10 @@ it('expectThat.element test', () => {
     const comp = app.run(MyComponent);
 
     comp.verify(
-        expectThat.element('[my-attribute]').toEqual(['First', 'Second']),
-        expectThat.element('[my-attribute]').toHaveSize(2),
-        expectThat.element('[my-attribute]').toExists(),
-        expectThat.element('[not-existing-attribute]').not.toExists()
+        expectThat.element('[my-attribute]').isEqualTo(['First', 'Second']),
+        expectThat.element('[my-attribute]').hasSize(2),
+        expectThat.element('[my-attribute]').exists(),
+        expectThat.element('[not-existing-attribute]').doesNotExist()
     )
 });
 ```
@@ -412,10 +412,10 @@ it('expectThat.cssClassesOf test', () => {
     const comp = app.run(MyComponent);
 
     comp.verify(
-        expectThat.cssClassesOf('[my-attribute]').toEqual(['one', 'two']),
-        expectThat.cssClassesOf('[my-attribute]').toHaveSize(2),
-        expectThat.cssClassesOf('[my-attribute]').toContain('one'),
-        expectThat.cssClassesOf('[my-attribute]').not.toContain('three')
+        expectThat.cssClassesOf('[my-attribute]').areEqualTo(['one', 'two']),
+        expectThat.cssClassesOf('[my-attribute]').hasSize(2),
+        expectThat.cssClassesOf('[my-attribute]').contain('one'),
+        expectThat.cssClassesOf('[my-attribute]').doNotContain('three')
     )
 });
 ```
