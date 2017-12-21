@@ -302,9 +302,9 @@ it('expectThat.valuesOf test', () => {
     const comp = app.run(MyComponent);
 
     comp.verify(
-        expectThat.valuesOf('.my-element').isEqualTo(['First value', 'Second value']),
-        expectThat.valuesOf('.my-element').doesNotContain('Wrong value'),
-        expectThat.valuesOf('.my-element').contains('Some value')
+        expectThat.valuesOf('.my-element').areEqualTo(['First value', 'Second value']),
+        expectThat.valuesOf('.my-element').doNotContain('Wrong value'),
+        expectThat.valuesOf('.my-element').contain('Some value')
     )
 });
 ```
@@ -389,8 +389,8 @@ it('expectThat.element test', () => {
     const comp = app.run(MyComponent);
 
     comp.verify(
-        expectThat.element('[my-attribute]').isEqualTo(['First', 'Second']),
-        expectThat.element('[my-attribute]').hasSize(2),
+        expectThat.elements('[my-attribute]').isEqualTo(['First', 'Second']),
+        expectThat.elements('[my-attribute]').hasSize(2),
         expectThat.element('[my-attribute]').exists(),
         expectThat.element('[not-existing-attribute]').doesNotExist()
     )
@@ -413,7 +413,7 @@ it('expectThat.cssClassesOf test', () => {
 
     comp.verify(
         expectThat.cssClassesOf('[my-attribute]').areEqualTo(['one', 'two']),
-        expectThat.cssClassesOf('[my-attribute]').hasSize(2),
+        expectThat.cssClassesOf('[my-attribute]').haveSize(2),
         expectThat.cssClassesOf('[my-attribute]').contain('one'),
         expectThat.cssClassesOf('[my-attribute]').doNotContain('three')
     )
