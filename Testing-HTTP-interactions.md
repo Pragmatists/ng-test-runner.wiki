@@ -46,34 +46,6 @@ Creates fake server function for url. Possible method names : `get`, `put`, `pos
 ### Example
 ```typescript
 import test, {http, Server, expectThat} from "ng-test-runner";
-import {Http, HttpModule, Response} from "@angular/http";
-import 'rxjs/add/operator/map';
-import {Component, NgModule} from "@angular/core";
-
-
-@Component({
-    selector: 'my-component',
-    template: `
-        <div class="greeting">{{message}}</div>
-    `
-})
-class MyComponent {
-
-    message = 'initial';
-
-    constructor(http: Http) {
-        http.get('/greeting')
-            .map((res: Response) => res.json())
-            .subscribe(response => this.message = response.message);
-    }
-}
-
-@NgModule({
-    declarations: [MyComponent],
-    imports: [HttpModule]
-})
-class MyModule {
-}
 
 it('responds with specific code', function () {
 
@@ -104,35 +76,6 @@ Reset all created fakes.
 ### Example:
 ```typescript
 import test, {expectThat, http} from "ng-test-runner";
-import {Http, HttpModule, Response} from "@angular/http";
-import "rxjs/add/operator/map";
-import {Component, NgModule} from "@angular/core";
-
-
-@Component({
-    selector: 'my-component',
-    template: `
-        <div class="greeting">{{message}}</div>
-    `
-})
-class MyComponent {
-
-    message: string;
-
-    constructor(http: Http) {
-        this.message = 'Waiting for server response!';
-        http.get('/greeting')
-            .map((res: Response) => res.json())
-            .subscribe(response => this.message = 'Hello from server!');
-    }
-}
-
-@NgModule({
-    declarations: [MyComponent],
-    imports: [HttpModule]
-})
-class MyModule {
-}
 
 it('resolves request after respond()', function () {
 
