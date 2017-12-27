@@ -97,3 +97,63 @@ it('responds with specific code', function () {
 
 ## stop()
 Reset all created fakes.
+
+# Async mode
+`server` object allows to turn on async mode where waiting requests are resolving only in case of performing `server.respond` action.
+
+### Example:
+```typescript
+import test, {expectThat, http} from "ng-test-runner";
+import {Http, HttpModule, Response} from "@angular/http";
+import "rxjs/add/operator/map";
+import {Component, NgModule} from "@angular/core";
+
+
+@Component({
+    selector: 'my-component',
+    template: `
+        <div class="greeting">{{message}}</div>
+    `
+})
+class MyComponent {
+
+    message: string;
+
+    constructor(http: Http) {
+        this.message = 'Waiting for server response!';
+        http.get('/greeting')
+            .map((res: Response) => res.json())
+            .subscribe(response => this.message = 'Hello from server!');
+    }
+}
+
+@NgModule({
+    declarations: [MyComponent],
+    imports: [HttpModule]
+})
+class MyModule {
+}
+
+it('resolves request after respond()', function () {
+
+    // given:
+    const server = http({autoRespond: true, respondImmediately: false});
+    const app = test(MyModule);
+    server.get('/greeting', req => req.sendStatus(200));
+
+    // when:
+    const comp = app.run(MyComponent);
+
+    comp.verify(
+        expectThat.textOf('.greeting').isEqualTo('Waiting for server response!')
+    );
+
+    comp.perform(
+        server.respond
+    );
+
+    comp.verify(
+        expectThat.textOf('.greeting').isEqualTo('Hello from server!')
+    );
+});
+```
