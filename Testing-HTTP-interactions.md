@@ -9,7 +9,7 @@ Thanks to that we can test real http communication inside our tests without flus
 -->
 ## Initialization
 
-### test.http([config])
+### http([config])
 
 #### Config:
 *respondImmediately*: boolean - `false` enables [async mode](https://github.com/Pragmatists/angular-test-runner/wiki/Server#aysnc-mode); default : `true`
@@ -31,3 +31,69 @@ afterEach(() => {
     server.stop();
 });
 ```
+
+# Creating fake
+
+### methodName(url, handler)
+Creates fake server function for url. Possible method names : `get`, `put`, `post`, `delete`
+
+### Parameters
+| Argument      | Type               | Description  |
+| ------------- |:------------------:|:------------------------------------------------------------:|
+| url      | string, RegExp          | url or regexp to match http requests                      |
+| handler  | function([Request](https://github.com/Pragmatists/ng-test-runner/wiki/Server#request))  |   function which will be call after matching http request |
+
+### Example
+```typescript
+import test, {http, Server, expectThat} from "ng-test-runner";
+import {Http, HttpModule, Response} from "@angular/http";
+import 'rxjs/add/operator/map';
+import {Component, NgModule} from "@angular/core";
+
+
+@Component({
+    selector: 'my-component',
+    template: `
+        <div class="greeting">{{message}}</div>
+    `
+})
+class MyComponent {
+
+    message = 'initial';
+
+    constructor(http: Http) {
+        http.get('/greeting')
+            .map((res: Response) => res.json())
+            .subscribe(response => this.message = response.message);
+    }
+}
+
+@NgModule({
+    declarations: [MyComponent],
+    imports: [HttpModule]
+})
+class MyModule {
+}
+
+it('responds with specific code', function () {
+
+    // given:
+    const server = http();
+    const app = test(MyModule);
+    server.get('/greeting', req => {
+        req.sendJson({
+            message: 'Hello from server!'
+        });
+    });
+
+    // when:
+   const comp = app.run(MyComponent);
+
+    comp.verify(
+        expectThat.textOf('.greeting').isEqualTo('Hello from server!')
+    );
+});
+```
+
+## stop()
+Reset all created fakes.
