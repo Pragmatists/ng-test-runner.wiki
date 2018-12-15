@@ -12,7 +12,7 @@ Thanks to that we can test real http communication inside our tests without flus
 ### http([config])
 
 #### Config:
-*respondImmediately*: boolean - `false` enables [async mode](https://github.com/Pragmatists/angular-test-runner/wiki/Testing-HTTP-interactions#aysnc-mode); default : `true`
+*respondImmediately*: boolean - `false` enables [async mode](https://github.com/Pragmatists/ng-test-runner/wiki/Testing-HTTP-interactions#async-mode); default : `true`
 
 *autoRespond*: boolean - `true` - respond immadietally, `false` - respond after; default : `true` 
 
