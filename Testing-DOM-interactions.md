@@ -79,6 +79,36 @@ In case of css selector belongs to
 
 `check` method will throw Error
 
+## blur[.[from](https://github.com/Pragmatists/ng-test-runner/wiki/Testing-DOM-interactions#fromcssselector)(cssSelector)]
+
+Blur from input element.
+
+```typescript
+import {blur} from "ng-test-runner";
+```
+
+### Example
+
+```typescript
+it('blur test', () => {
+    const comp = app.run(ComponentWithInputToTest);
+    
+    comp.perform(
+        blur.from('.my-element')
+    );
+    
+    comp.verify(
+        // assertions    
+    )
+});
+```
+### Throws
+In case of css selector belongs to 
+* multiple elements
+* no element
+
+`blur` method will throw Error
+
 ## keydown(key)[.[in](https://github.com/Pragmatists/ng-test-runner/wiki/Testing-DOM-interactions#incssselector)(cssSelector)]
 
 Press key.
