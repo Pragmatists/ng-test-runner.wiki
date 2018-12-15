@@ -41,7 +41,7 @@ Creates fake server function for url. Possible method names : `get`, `put`, `pos
 | Argument      | Type               | Description  |
 | ------------- |:------------------:|:------------------------------------------------------------:|
 | url      | string, RegExp          | url or regexp to match http requests                      |
-| handler  | function([Request](https://github.com/Pragmatists/ng-test-runner/wiki/Testing-HTTP-interactions#request))  |   function which will be call after matching http request |
+| handler  | function([Request](https://github.com/Pragmatists/ng-test-runner/wiki/Testing-HTTP-interactions#request), ...args: any[])  |   function which will be call after matching http request |
 
 ### Example
 ```typescript
@@ -49,7 +49,6 @@ import test, { http, Server, expectThat } from 'ng-test-runner';
 import { async } from '@angular/core/testing';
 
 it('responds with specific code', async(() => {
-
     // given:
     const server = http();
     const app = test(MyModule);
@@ -60,10 +59,33 @@ it('responds with specific code', async(() => {
     });
 
     // when:
-   const comp = app.run(MyComponent);
+    const comp = app.run(MyComponent);
 
+    // then:
     comp.verify(
         expectThat.textOf('.greeting').isEqualTo('Hello from server!')
+    );
+}));
+```
+### Example
+```typescript
+import test, { http, Server, expectThat } from 'ng-test-runner';
+import { async } from '@angular/core/testing';
+    
+it('should send request to correct path', async(() => {
+    let receivedId;
+    server.put(/api\/test\/(\d+)/, (req, id) => {
+        receivedId = id;
+        req.sendStatus(200);
+    });
+    const comp = app.run(MyComponent);
+
+    comp.perform(
+        click.in('.update')
+    );
+         
+    comp.verify(
+        () => expect(id).toEqual('321')
     );
 }));
 ```
