@@ -125,6 +125,7 @@ it('resolves request after respond()', () => {
 
 # Request
 `Req` object allows to verify sent request and to customize responses.
+It's a generic type with two parameters `Req<T = any, P = any>`, where `T` is the type of request body and `P` is the type of query params object. By default both are set to `any` and there is no need to specify any of them if you don't need.
 
 ## body()
 Returns body of sent request.
